@@ -4,7 +4,7 @@ This folder contains embedded systems notes collected from multiple sources, now
 
 > [!NOTE]
 > **About `00_REF_ES_Software_Notes_6th_Sem_21p.pdf`:**
-> This PDF is **last year's notes (6th Sem)**, so there may be syllabus differences compared to the current `01`–`20` notes and `99_EXAM_ES_2026_Question_Paper.pdf`. Treat it as a secondary reference only (the compiled PDF `00_REF_Compiled_Class_Notes_27p.pdf` references it at page 12).
+> This PDF is **last year's notes (6th Sem)**, so it omits the Hardware Design topics (`02`–`05`, `20`). However, for the **Software / Real-Time Systems & Scheduling** half (pp. 1–20), it is **cleaner and more detailed** than `06`–`19`—including Relative vs. Absolute Deadline, Checkpoint & Rollback Recovery, the $\gcd(F, P_i)$ proof, and extra solved RMA/DMA examples. See **Section 6** below for the exact best-source-per-topic map.
 
 ---
 
@@ -192,5 +192,29 @@ Every single question (7 out of 7 — you only need to answer 5) is covered by `
 | **Q5** (14m) | (a) Fail-safe state + 3 fault-tolerant techniques; (b) Hard/Firm/Soft, Relative/Absolute deadline, Periodic/Aperiodic/Sporadic | `06`–`11` *(note: Relative deadline $d_i$ is from release; Absolute deadline $D_i = r_i + d_i$)* | Covered |
 | **Q6** (14m) | (a) Valid/Feasible/Proficient/Optimal schedules; (b) Table-driven & Cyclic frame size | `12`–`18` | Covered |
 | **Q7** (14m) | RMA & DMA schedulability for `{(10,50,35), (15,100,20), (30,200,200)}` | `19` *(exact same task set solved)* | Covered |
+
+---
+
+## 6. Best-Source-Per-Topic Map (Zero-Confusion Study Path)
+
+To avoid reading duplicates while getting the deepest, clearest explanation for every exam question:
+
+| Topic | Exam Q | Best Primary Source | Why / Notes |
+| :--- | :--- | :--- | :--- |
+| **Embedded System Components** | Q2(a) | `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 1–2** | Clearer explanations of Sensor, A/D, Processor, Memory, D/A, Actuator than `01`. |
+| **GPP vs. ASIP vs. Single-Purpose** | Q4(a) | `01` + `02` | Not covered in `00_REF_ES_Software_Notes_6th_Sem_21p.pdf`. |
+| **Program → FSMD → Controller & Datapath (GCD)** | Q4(b) | `04b`–`04f` (book pp. 38–42) + `04` | Read `04b`–`04f` first to understand the rules & Fig 2.9–2.11, then skim `04`. |
+| **PLA, PAL & FPGA Implementation** | Q3(a), Q3(b) | `05_Day3_IC_Tech_PLA_PAL_FPGA_CLB.pdf` | PLA (pp. 3–4), PAL (pp. 5–6), FPGA/CLB/Switch Boards (pp. 6–12). |
+| **Real-Time Systems, Safety & Fault Tolerance** | Q5(a), Q5(b) | `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 2–9** | Replaces `06`–`11`. Includes Relative vs. Absolute Deadline (p. 8) and Checkpoint/Rollback (p. 6). |
+| **Valid/Feasible/Proficient/Optimal & Cyclic Scheduler** | Q6(a), Q6(b) | `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 9–13** + `14`, `18` | `00_REF_ES_Software` pp. 9–13 has the $\gcd(F, P_i)$ proof & Example 1; use `14` for the table-driven timeline and `18` for Cyclic Example 2. |
+| **Event-Driven Scheduling (EDF, RMA, DMA)** | Q7 | `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 14–20** | Replaces `19`. Cleanest Lehoczky derivations + solves the exact Q7 task set (pp. 17–18). *(Skip p. 21 Watchdog Timer unless you have spare time.)* |
+| **Sample & Hold, Flash ADC, SAR ADC** | Q1 | `20b`–`20d` (book pp. 91–93) | Cleanest explanations and diagrams (Fig 3.4–3.6). |
+| **D/A Converter (Weighted-Resistor)** | Q2(b) | `20` (p. 3) + `00_REF_Compiled_Class_Notes_27p.pdf` **p. 27** | `20b`–`20d` stop before D/A, so use `20` + p. 27 for the summing op-amp current math. |
+
+### Fastest Complete Pass
+1. **Hardware Half:** `01`–`02` → `04b`–`04f` (+ `04`) → `05` → `20b`–`20d` (+ `20` & `00_REF_Compiled` p. 27).
+2. **Software / Real-Time Half:** `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 1–20** (+ `14` and `18`).
+3. **Verify:** Solve `99_EXAM_ES_2026_Question_Paper.pdf` (all 7 questions are 100% covered).
+
 
 
