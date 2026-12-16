@@ -1,0 +1,134 @@
+# Embedded Systems — Chronological Notes & Curated Study Plan
+
+This folder contains embedded systems notes collected from multiple sources, now renamed in **chronological study order (`01`–`20`)** so you can read them front-to-back without getting lost.
+
+> [!NOTE]
+> **About `00_REF_ES_Software_Notes_6th_Sem_21p.pdf`:**
+> This PDF is **last year's notes (6th Sem)**, so there may be syllabus differences compared to the current `01`–`20` notes and `99_EXAM_ES_2026_Question_Paper.pdf`. Treat it as a secondary reference only (the compiled PDF `00_REF_Compiled_Class_Notes_27p.pdf` references it at page 12).
+
+---
+
+## 1. Chronological File Index
+
+### Day 1 — Introduction, System Structure, Processors & Design Flow
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 01 | `01_Day1_Intro_Structure_Processor_Types.jpeg` | Characteristics of embedded systems, general block diagram (Sensor → A/D → Processor → D/A → Actuator), processor types (GPP, Single-Purpose, ASIP) |
+| 02 | `02_Day1_ASIP_DSP_IC_Tech_PLD_FPGA.jpeg` | ASIP (Microcontroller, DSP), A/D intro, IC layers (transistors/logic/circuit), PLD, FPGA, PAL overview |
+| 03 | `03_Day1_Design_Process_HW_SW_Codesign.jpeg` | Embedded system design process (Specification → HW/SW Codesign → Hardware/Software Design → System) |
+
+### Day 2 — Single-Purpose Processor Design (GCD)
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 04 | `04_Day2_Single_Purpose_Processor_GCD_FSMD_FSM.pdf` *(9 pages)* | Converting a C-like GCD program to FSMD, building the Datapath, FSMD-to-FSM state encoding, Controller + Datapath integration |
+
+### Day 3 — IC Technology, PLA, PAL & FPGA
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 05 | `05_Day3_IC_Tech_PLA_PAL_FPGA_CLB.pdf` *(12 pages)* | 3-layer IC model, Full-custom vs. Semi-custom, PLA & PAL worked examples, FPGA architecture, 8×1 MUX, CLB (LUT + D-FF + MUX), Switch Board (`SB1–SB5`) routing & bit tables |
+
+### Day 4 — Real-Time Systems, Safety & Fault Tolerance
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 06 | `06_Day4_RealTime_Systems_Time_Constraints.jpeg` | Real-time vs. Logical time, time constraints (duration, delay, deadline) |
+| 07 | `07_Day4_Characteristics_Safety_Criticality.jpeg` | Characteristics (time constraints, correctness criteria, safety-criticality), reliability, concurrency, distributed/fallback structure, task criticality |
+| 08 | `08_Day4_FailSafe_Reliability_Error_Detection.jpeg` | Custom hardware, exception handling, fail-safe state, achieving reliability (error avoidance, error detection & removal) |
+| 09 | `09_Day4_Fault_Tolerance_BIST_TMR_NVersion.jpeg` | Fault tolerance: hardware (BIST, TMR) and software (N-version programming) |
+| 10 | `10_Day4_Recovery_Block_Hard_Firm_Tasks.jpeg` | Recovery block, Hard vs. Firm real-time tasks |
+| 11 | `11_Day4_Soft_Tasks_Periodic_Aperiodic_Sporadic.jpeg` | Soft real-time tasks; Periodic ($\phi_i, P_i, e_i, d_i$), Aperiodic ($g_i = 0$), and Sporadic ($g_i \neq 0$) tasks |
+
+### Day 5 — Real-Time Scheduling (Clock-Driven)
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 12 | `12_Day5_Scheduling_Valid_Feasible_Proficient.jpeg` | Valid schedule, Feasible schedule, Proficient scheduler |
+| 13 | `13_Day5_Optimal_Scheduler_Algo_Tree_Clock_Driven.jpeg` | Optimal scheduler, Real-time scheduling tree (Clock-driven vs. Event-driven), Clock-driven scheduling intro |
+| 14 | `14_Day5_Table_Driven_Scheduling_Example.jpeg` | Table-driven scheduling worked example ($TS=\{T_1, T_2, T_3\}$, major cycle = $\text{LCM}(7,3,5) = 105$) |
+| 15 | `15_Day5_Cyclic_Scheduler_Frame_Size_Table_Min.jpeg` | Cyclic scheduler, frame boundaries, $\max\{e_i\} < F$, table size minimization ($M/F$) |
+| 16 | `16_Day5_Cyclic_Scheduler_Deadline_Condition.jpeg` | Deadline satisfaction condition: $2F - \Delta t \le d_i$ with $\min(\Delta t) = \gcd(F, P_i)$ |
+| 17 | `17_Day5_Cyclic_Scheduler_Example1_F2.jpeg` | Cyclic scheduler Example 1 ($T_1=(1,4), T_2=(1,5), T_3=(1,20), T_4=(2,20) \implies F=2$) |
+| 18 | `18_Day5_Cyclic_Scheduler_Example2_No_Valid_F.jpeg` | Cyclic scheduler Example 2 ($T_1=(1,4), T_2=(2,5), T_3=(5,20)$, testing $F=10, 20$; rotated landscape) |
+
+### Day 6 — Real-Time Scheduling (Event-Driven)
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 19 | `19_Day6_Event_Driven_EDF_RMA_DMA.pdf` *(4 pages)* | EDF, Rate Monotonic Algorithm (RMA), Liu & Layland test, Lehoczky test, Deadline Monotonic Algorithm (DMA) + worked examples |
+
+### Day 7 — A/D & D/A Converters
+| Order | File | Topics Covered |
+| :--- | :--- | :--- |
+| 20 | `20_Day7_ADC_DAC_Smartboard_Notes.pdf` *(3 pages)* | Smartboard photos: Flash A/D converter, Successive Approximation ADC, D/A converter |
+
+### Reference & Exam Files
+- `00_REF_Compiled_Class_Notes_27p.pdf` — Compiled 27-page notebook PDF (has rotation/omission/mismatch issues listed below; use `01`–`20` first).
+- `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` — Last year's 6th Sem notes (possible syllabus differences).
+- `99_EXAM_ES_2026_Question_Paper.pdf` — 2026 University Question Paper (`IT/601`).
+
+---
+
+## 2. Why `00_REF_Compiled_Class_Notes_27p.pdf` Mismatches the Other Notes
+
+1. **Orientation:** All 27 pages are rotated 90° counterclockwise (landscape), making diagrams and formulas harder to read.
+2. **Missing Day 4 Intro (`06_Day4_RealTime_Systems_Time_Constraints.jpeg`):** At **page 12**, it jumps abruptly from FPGA Switch Boards to *"Real-time system: Safety-criticality"* with a margin note *"From ES Software notes 6th sem pdf"*, completely skipping real-time vs. logical time and time constraints (duration, delay, deadline).
+3. **Different Numerical Examples & Scribbled Edits:**
+   - **Page 16 (Table-driven scheduling):** Uses $T_1=(1,3), T_2=(2,3), T_3=(3,5)$ with $\text{LCM}=15$, whereas `14_Day5_Table_Driven_Scheduling_Example.jpeg` uses $T_1=(1,7), T_2=(2,3), T_3=(3,5)$ with $\text{LCM}=105$.
+   - **Page 19 (Cyclic scheduler Example 2):** Tests $F=5$ (which is borderline/violates $F > \max\{e_i\} = 5$ in `18_Day5...`) alongside $F=10, 20$.
+   - **Page 20 (EDF example):** Uses $T_2=(5,50)$ ($U = 620/700 \approx 0.88$), whereas `19_Day6_Event_Driven_EDF_RMA_DMA.pdf` writes $T_2=(5,30)$ in the task list by mistake but still calculates with $5/50$.
+   - **Page 22 (RMA schedulability check):** Utilization math is scribbled/crossed out (`1.185` vs `0.8`), whereas `19_Day6_Event_Driven_EDF_RMA_DMA.pdf` (page 3) shows the clean derivation ($\frac{10}{35} + \frac{15}{20} + \frac{30}{200} \ge 1$) and Condition 3 failure for $T_2$.
+   - **Pages 25–27 (A/D & D/A):** Rougher handwritten copies of the smartboard slides in `20_Day7_ADC_DAC_Smartboard_Notes.pdf` (use `20` for cleaner diagrams, and `00_REF_Compiled_Class_Notes_27p.pdf` pp. 25–27 only if you need the written formulas for the weighted-resistor DAC).
+
+---
+
+## 3. Curated Study Plan (Concept-First, Exam-Aligned)
+
+Follow this **5-Phase Plan** to build intuition from hardware up to scheduling, then verify with `99_EXAM_ES_2026_Question_Paper.pdf`:
+
+### Phase 1: Embedded System Foundations & Design Flow
+- **Read:** `01` → `02` → `03`
+- **Focus on understanding:**
+  - Why embedded systems are *single-function, tightly constrained, and reactive/real-time*.
+  - The closed-loop hardware picture: **Sensor → A/D → Processor → D/A → Actuator**.
+  - Trade-offs between **GPP**, **ASIP** (Microcontroller, DSP), and **Single-Purpose Processor** (cost, power, flexibility, speed).
+- **Check yourself (`99_EXAM`):** Answer Q2(a) and Q4(a).
+
+### Phase 2: Custom Hardware — Single-Purpose Processor & Programmable Logic
+- **Read:** `04` (Day 2) → `05` (Day 3)
+- **Focus on understanding:**
+  - **FSMD → Datapath + Controller → FSM (`04`):** Don't memorize the GCD diagram; trace *how* each variable becomes a register, each operation becomes a functional unit/MUX, and each line of code becomes a state.
+  - **PLA vs. PAL vs. FPGA (`05`):**
+    - PLA: programmable AND + programmable OR.
+    - PAL: programmable AND + fixed OR.
+    - FPGA: grid of **CLBs** (LUT + D-FF + MUX) + **Switch Boards** (`SB`). Practice deriving LUT bits and SB routing bits by hand.
+- **Check yourself (`99_EXAM`):** Answer Q3(a), Q3(b), and Q4(b).
+
+### Phase 3: Real-Time Concepts, Safety & Fault Tolerance
+- **Read:** `06` → `07` → `08` → `09` → `10` → `11`
+- **Focus on understanding:**
+  - **Time constraints:** *Duration*, *Delay*, *Deadline* (relative vs. absolute).
+  - **Safety & Reliability:** Fail-safe state, Error avoidance vs. Detection vs. Fault tolerance (Hardware: **BIST, TMR**; Software: **N-version programming, Recovery block**).
+  - **Task taxonomy:** Hard vs. Firm vs. Soft; Periodic ($\phi_i, P_i, e_i, d_i$) vs. Aperiodic ($g_i=0$) vs. Sporadic ($g_i \neq 0$).
+- **Check yourself (`99_EXAM`):** Answer Q5(a), Q5(b), and Q6(a).
+
+### Phase 4: Real-Time Scheduling (The Numerical Core)
+- **Read:** `12` → `13` → `14` → `15` → `16` → `17` → `18` → `19`
+- **Focus on understanding:**
+  1. **Definitions (`12`–`13`):** Valid vs. Feasible vs. Proficient vs. Optimal scheduler.
+  2. **Clock-Driven (`14`–`18`):**
+     - Table-driven: Major cycle = $\text{LCM}(P_i)$.
+     - Cyclic scheduler: Frame size $F$ must satisfy:
+       1. $F \ge \max\{e_i\}$ (or $> \max\{e_i\}$ per class convention)
+       2. $M / F$ is an integer (divides major cycle)
+       3. $2F - \gcd(F, P_i) \le d_i$ for every task
+  3. **Event-Driven (`19`):**
+     - **EDF:** Utilization test $\sum \frac{e_i}{\min(P_i, d_i)} \le 1$.
+     - **RMA:** Priority $\propto 1/P_i$. Check Condition 1 ($U \le 1$), then either Liu & Layland ($U \le n(2^{1/n}-1)$) or **Lehoczky's test** (remember: take **ceiling** $\lceil \cdot \rceil$ for interfering higher-priority instances).
+     - **DMA:** Priority $\propto 1/d_i$ (more proficient than RMA when $P_i \neq d_i$).
+- **Check yourself (`99_EXAM`):** Solve Q6(b), Q7(a), and Q7(b) from scratch without looking at `19` or `00_REF_Compiled_Class_Notes_27p.pdf`.
+
+### Phase 5: Interfacing — A/D and D/A Converters
+- **Read:** `20` (and cross-check weighted-resistor DAC formulas in `00_REF_Compiled_Class_Notes_27p.pdf` p. 27)
+- **Focus on understanding:**
+  - **Sample & Hold:** Why a transistor switch + capacitor is needed before ADC.
+  - **Flash ADC:** $n-1$ comparators + resistor ladder + priority encoder (fast, high hardware complexity).
+  - **Successive Approximation ADC:** Binary search using SAR + DAC + comparator ($O(\log_2 n)$ steps).
+  - **Weighted-Resistor DAC:** Binary-weighted resistors ($R, 2R, 4R, 8R$) into an inverting summing op-amp.
+- **Check yourself (`99_EXAM`):** Answer Q1 and Q2(b).
