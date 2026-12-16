@@ -21,6 +21,11 @@ This folder contains embedded systems notes collected from multiple sources, now
 | Order | File | Topics Covered |
 | :--- | :--- | :--- |
 | 04 | `04_Day2_Single_Purpose_Processor_GCD_FSMD_FSM.pdf` *(9 pages)* | Converting a C-like GCD program to FSMD, building the Datapath, FSMD-to-FSM state encoding, Controller + Datapath integration |
+| 04b | `04b_Day2_Book_p38_Single_Purpose_Processor_Intro.jpeg` | Textbook (Sec 2.4, p. 38): Custom single-purpose processor intro (controller + datapath) |
+| 04c | `04c_Day2_Book_p39_GCD_FSMD_Intro.jpeg` | Textbook (p. 39): Datapath/controller roles, GCD problem setup, FSMD intro |
+| 04d | `04d_Day2_Book_p40_GCD_Code_FSMD_Fig2_9.jpeg` | Textbook (p. 40): Fig 2.9 — GCD black-box, C code, and FSMD state diagram |
+| 04e | `04e_Day2_Book_p41_FSMD_Templates_Datapath_Steps.jpeg` | Textbook (p. 41): Fig 2.10 — FSMD statement templates (assign, `while`, `if/else`) + 4-step datapath rules |
+| 04f | `04f_Day2_Book_p42_GCD_Controller_Datapath_Fig2_11.jpeg` | Textbook (p. 42): Fig 2.11 — Complete GCD Controller, Datapath, and Controller implementation model |
 
 ### Day 3 — IC Technology, PLA, PAL & FPGA
 | Order | File | Topics Covered |
@@ -57,6 +62,9 @@ This folder contains embedded systems notes collected from multiple sources, now
 | Order | File | Topics Covered |
 | :--- | :--- | :--- |
 | 20 | `20_Day7_ADC_DAC_Smartboard_Notes.pdf` *(3 pages)* | Smartboard photos: Flash A/D converter, Successive Approximation ADC, D/A converter |
+| 20b | `20b_Day7_Book_p91_Sample_Hold_Flash_ADC_Intro.jpeg` | Textbook (Sec 3.2.3, p. 91): Fig 3.4 Sample-and-hold circuit + Flash A/D converter intro |
+| 20c | `20c_Day7_Book_p92_Flash_ADC_SAR_Intro.jpeg` | Textbook (p. 92): Fig 3.5 Flash A/D converter + complexity ($n-1$ comparators) + Successive approximation intro |
+| 20d | `20d_Day7_Book_p93_Successive_Approx_ADC.jpeg` | Textbook (p. 93): Fig 3.6 Successive approximation ADC ($O(\log_2 n)$ steps) |
 
 ### Reference & Exam Files
 - `00_REF_Compiled_Class_Notes_27p.pdf` — Compiled 27-page notebook PDF (has rotation/omission/mismatch issues listed below; use `01`–`20` first).
@@ -91,13 +99,13 @@ Follow this **5-Phase Plan** to build intuition from hardware up to scheduling, 
 - **Check yourself (`99_EXAM`):** Answer Q2(a) and Q4(a).
 
 ### Phase 2: Custom Hardware — Single-Purpose Processor & Programmable Logic
-- **Read:** `04` (Day 2) → `05` (Day 3)
+- **Read:** `04` + `04b`–`04f` (Day 2) → `05` (Day 3)
 - **Focus on understanding:**
-  - **FSMD → Datapath + Controller → FSM (`04`):** Don't memorize the GCD diagram; trace *how* each variable becomes a register, each operation becomes a functional unit/MUX, and each line of code becomes a state.
+  - **Program → FSMD → Controller & Datapath (`04`, `04b`–`04f`):** Use the textbook pages (`04b`–`04f`, especially Fig 2.9–2.11) for clean explanations of *how* statements map to FSMD states, variables become registers, operations become functional units/MUXes, and FSMD becomes a pure FSM controller.
   - **PLA vs. PAL vs. FPGA (`05`):**
-    - PLA: programmable AND + programmable OR.
-    - PAL: programmable AND + fixed OR.
-    - FPGA: grid of **CLBs** (LUT + D-FF + MUX) + **Switch Boards** (`SB`). Practice deriving LUT bits and SB routing bits by hand.
+    - **PLA:** Programmable AND + programmable OR; implement SOP functions by programming minterm connections (`05` pp. 3–4).
+    - **PAL:** Programmable AND + fixed OR (`05` pp. 5–6).
+    - **FPGA:** Grid of **CLBs** (LUT + D-FF + MUX) + **Switch Boards** (`SB`). Practice implementing a function/circuit using CLB LUT bits (`05` pp. 7–12).
 - **Check yourself (`99_EXAM`):** Answer Q3(a), Q3(b), and Q4(b).
 
 ### Phase 3: Real-Time Concepts, Safety & Fault Tolerance
@@ -125,12 +133,12 @@ Follow this **5-Phase Plan** to build intuition from hardware up to scheduling, 
 - **Check yourself (`99_EXAM`):** Solve Q6(b), Q7(a), and Q7(b) from scratch without looking at `19` or `00_REF_Compiled_Class_Notes_27p.pdf`.
 
 ### Phase 5: Interfacing — A/D and D/A Converters
-- **Read:** `20` (and cross-check weighted-resistor DAC formulas in `00_REF_Compiled_Class_Notes_27p.pdf` p. 27)
+- **Read:** `20` + `20b`–`20d` (and cross-check weighted-resistor DAC formulas in `00_REF_Compiled_Class_Notes_27p.pdf` p. 27)
 - **Focus on understanding:**
-  - **Sample & Hold:** Why a transistor switch + capacitor is needed before ADC.
-  - **Flash ADC:** $n-1$ comparators + resistor ladder + priority encoder (fast, high hardware complexity).
-  - **Successive Approximation ADC:** Binary search using SAR + DAC + comparator ($O(\log_2 n)$ steps).
-  - **Weighted-Resistor DAC:** Binary-weighted resistors ($R, 2R, 4R, 8R$) into an inverting summing op-amp.
+  - **Sample & Hold (`20b`):** Transistor switch + capacitor to hold $V_x$ steady during conversion.
+  - **Flash A/D (`20b`–`20c`, `20`):** $n-1$ comparators + resistor ladder + priority encoder (fast, no clock needed, high hardware complexity).
+  - **Successive Approximation A/D (`20c`–`20d`):** Binary search using SAR + DAC + comparator ($O(\log_2 n)$ steps).
+  - **Weighted-Resistor D/A (`20`, `00_REF_Compiled` p. 27):** Binary-weighted resistors ($R, 2R, 4R, 8R$) into an inverting summing op-amp (note: `20b`–`20d` stop before D/A, so rely on `20` and `00_REF_Compiled` p. 27 here).
 - **Check yourself (`99_EXAM`):** Answer Q1 and Q2(b).
 
 ---
@@ -168,4 +176,21 @@ Follow this **5-Phase Plan** to build intuition from hardware up to scheduling, 
 5. **Block 5 — Final Mock (~1 hr):**
    - Write out Q6(b) and Q7 numericals + sketch Q1, Q2, Q4(b) diagrams from `99_EXAM_ES_2026_Question_Paper.pdf` without looking at notes.
    - **Skip `00_REF_ES_Software_Notes_6th_Sem_21p.pdf`** on a 1-day crunch.
+
+---
+
+## 5. Coverage Check vs. Last Year's Question Paper (`99_EXAM_ES_2026_Question_Paper.pdf`)
+
+Every single question (7 out of 7 — you only need to answer 5) is covered by `01`–`20` + `04b`–`04f` + `20b`–`20d`:
+
+| Question | Topic | Covered By | Status |
+| :--- | :--- | :--- | :--- |
+| **Q1** (14m) | Sample & Hold + Flash A/D Converter | `20`, `20b`, `20c` | Covered |
+| **Q2** (14m) | (a) Embedded system components diagram; (b) D/A Converter | `01`, `20`, `00_REF_Compiled` p. 27 | Covered |
+| **Q3** (14m) | (a) PLA & FPGA; (b) Implement a function using each | `05` (pp. 3–4 PLA, pp. 6–12 FPGA/CLB) | Covered |
+| **Q4** (14m) | (a) GPP vs. ASIP vs. Single-purpose; (b) Single-purpose processor for GCD | `01`, `02`, `04`, `04b`–`04f` | Covered |
+| **Q5** (14m) | (a) Fail-safe state + 3 fault-tolerant techniques; (b) Hard/Firm/Soft, Relative/Absolute deadline, Periodic/Aperiodic/Sporadic | `06`–`11` *(note: Relative deadline $d_i$ is from release; Absolute deadline $D_i = r_i + d_i$)* | Covered |
+| **Q6** (14m) | (a) Valid/Feasible/Proficient/Optimal schedules; (b) Table-driven & Cyclic frame size | `12`–`18` | Covered |
+| **Q7** (14m) | RMA & DMA schedulability for `{(10,50,35), (15,100,20), (30,200,200)}` | `19` *(exact same task set solved)* | Covered |
+
 
