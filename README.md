@@ -132,3 +132,40 @@ Follow this **5-Phase Plan** to build intuition from hardware up to scheduling, 
   - **Successive Approximation ADC:** Binary search using SAR + DAC + comparator ($O(\log_2 n)$ steps).
   - **Weighted-Resistor DAC:** Binary-weighted resistors ($R, 2R, 4R, 8R$) into an inverting summing op-amp.
 - **Check yourself (`99_EXAM`):** Answer Q1 and Q2(b).
+
+---
+
+## 4. Time Estimates & 1-Day Cram Plan
+
+### How Long Will It Take?
+- **Core Notes (`01`–`20`, 44 pages) + `99_EXAM`:** **~10–13.5 hours** for full understanding and numerical practice.
+- **Reading literally everything (including both `00_REF_` PDFs):** **~7–9 hours** (light read-through) or **~13.5–18 hours** (~2 full days for deep study).
+  - `00_REF_Compiled_Class_Notes_27p.pdf` (27p): ~1.5–2 hrs (mostly duplicates `01`–`20`).
+  - `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` (21p): ~2–3 hrs (last year's syllabus; optional).
+
+| Phase | Files | Estimated Time |
+| :--- | :--- | :--- |
+| 1. Foundations & Design Flow | `01`–`03` (3p) | 30–45 min |
+| 2. Single-Purpose Processor & FPGA | `04` (9p) + `05` (12p) | 3–4 hrs |
+| 3. Real-Time & Fault Tolerance | `06`–`11` (6p) | 1–1.5 hrs |
+| 4. Real-Time Scheduling | `12`–`19` (11p) | 3–4 hrs |
+| 5. A/D & D/A Converters | `20` (3p) | 1–1.5 hrs |
+| 6. Full Exam Practice | `99_EXAM` (2p) | 1.5–2 hrs |
+
+### 1-Day Battle Plan (~7.5 Hours, High-ROI for 5-of-7 Exam Questions)
+1. **Block 1 — Scheduling Numericals (~2.5 hrs) → Q6 & Q7 (28 marks):**
+   - Memorize Valid/Feasible/Proficient/Optimal (`12`–`13`, 20 min).
+   - Table-driven ($\text{LCM}$) & Cyclic frame-size rules + examples (`14`–`18`, 1 hr).
+   - EDF, RMA (Liu–Layland & Lehoczky with **ceiling**), and DMA (`19`, 1 hr).
+2. **Block 2 — Real-Time Theory & Fault Tolerance (~1 hr) → Q5 (14 marks):**
+   - Read `06`–`11`: time constraints, fail-safe state, BIST/TMR/N-version/Recovery block, Hard/Firm/Soft & Periodic/Aperiodic/Sporadic tasks.
+3. **Block 3 — A/D & D/A + Basics (~1.5 hrs) → Q1 & Q2 (28 marks):**
+   - Read `01`–`02` (20 min) for block diagram & processor comparison.
+   - Read `20` (1 hr, + `00_REF_Compiled_Class_Notes_27p.pdf` p. 27 for DAC current math) for Sample & Hold, Flash ADC, SAR ADC, Weighted-Resistor DAC.
+4. **Block 4 — Hardware Design Backup (~1.5 hrs) → Q3 & Q4:**
+   - Trace GCD FSMD → Datapath + Controller (`04`, 45 min).
+   - Study PLA vs. PAL vs. FPGA CLB (`05` pp. 1–9, 45 min; skip Switch Board transistor tables if short on time).
+5. **Block 5 — Final Mock (~1 hr):**
+   - Write out Q6(b) and Q7 numericals + sketch Q1, Q2, Q4(b) diagrams from `99_EXAM_ES_2026_Question_Paper.pdf` without looking at notes.
+   - **Skip `00_REF_ES_Software_Notes_6th_Sem_21p.pdf`** on a 1-day crunch.
+
