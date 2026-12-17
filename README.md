@@ -216,5 +216,42 @@ To avoid reading duplicates while getting the deepest, clearest explanation for 
 2. **Software / Real-Time Half:** `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 1–20** (+ `14` and `18`).
 3. **Verify:** Solve `99_EXAM_ES_2026_Question_Paper.pdf` (all 7 questions are 100% covered).
 
+---
+
+## 7. Recommended Study Order (Easiest → Hardest, ~6.5–7.5 Hours)
+
+Instead of starting cold on Day 2 (GCD FSMD) and Day 3 (FPGA), follow this **Easiest → Highest-ROI → Hardest** sequence to lock in **5 full exam questions** early:
+
+1. **Step 1 — Day 1 + Day 4: Easy Theory & Definitions *(~1 hr, unlocks ~25 marks: Q2a, Q4a, Q5a, Q5b)***
+   - **Read:** `01` → `02` (15 min) + `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 1–9** (45 min).
+   - **Why first:** Zero math, super intuitive, and covers block diagram, GPP/ASIP/SPP, real-time vs. logical time, fail-safe, fault tolerance (BIST, TMR, N-version, Recovery block, Checkpoint), and task/deadline types.
+2. **Step 2 — Day 5 + Day 6: Scheduling Numericals *(~2 hrs, unlocks 28 marks: Q6 & Q7)***
+   - **Read:** `00_REF_ES_Software_Notes_6th_Sem_21p.pdf` **pp. 9–20** + `14` (table-driven timeline) + `18` (Cyclic Example 2).
+   - **Why next:** Builds directly on Step 1's task types using 4 repeatable formulas (Table-driven $\text{LCM}$, Cyclic 3 rules, EDF, RMA/DMA Lehoczky). *(After 3 hours, ~53/70 marks are already covered!)*
+3. **Step 3 — Day 7: A/D & D/A Converters *(~1 hr, unlocks 22 marks: Q1 & Q2b)***
+   - **Read:** `20b` → `20c` → `20d` (textbook pp. 91–93) + `20` (p. 3) + `00_REF_Compiled_Class_Notes_27p.pdf` **p. 27**.
+   - **Why here:** Only 4 clean circuits (Sample & Hold, Flash ADC, SAR ADC, Weighted-Resistor DAC). *(At ~4 hours in, you can already answer **5 full questions: Q1, Q2, Q5, Q6, Q7**!)*
+4. **Step 4 — Day 3: PLA, PAL & FPGA *(~1–1.5 hrs, unlocks 14 marks: Q3)***
+   - **Read:** `05_Day3_IC_Tech_PLA_PAL_FPGA_CLB.pdf` **pp. 1–9** first (PLA, PAL, FPGA/CLB basics), then **pp. 10–12** (Switch Board bit tables) if time permits.
+5. **Step 5 — Day 2: Single-Purpose Processor / GCD Design *(~1–1.5 hrs, unlocks 9 marks: Q4b)***
+   - **Read:** `04b`–`04f` (textbook pp. 38–42) first, then skim `04`.
+6. **Step 6 — Quick Mock Check *(~30–45 min)***
+   - Solve **Q1, Q2, Q5, Q6, Q7** on `99_EXAM_ES_2026_Question_Paper.pdf` without looking at notes.
+
+---
+
+## 8. Day 1–7 Comparison vs. Last Year's Notes (`00_REF_ES_Software_Notes_6th_Sem_21p.pdf`)
+
+| Day | What's Missing in Last Year's Notes | What's Better/Extra in Last Year's Notes | Action |
+| :--- | :--- | :--- | :--- |
+| **Day 1** (`01`–`03`) | Tightly constrained & Reactive (`01`); **GPP/ASIP/SPP** (`01`–`02`, Exam Q4a); IC 3 layers & PLD/FPGA/PAL (`02`); Design Process (`03`). | Clearer definition, components, and detailed functions of Sensor, A/D, Processor, Memory, D/A, Actuator (pp. 1–2). | Read `01`–`03` + `00_REF_ES_Software` pp. 1–2. |
+| **Day 2** (`04`, `04b`–`04f`) | **100% missing** (no GCD, FSMD, Datapath, Controller, or FSM). | — | Read `04b`–`04f` first, then skim `04`. |
+| **Day 3** (`05`) | **100% missing** (no IC layers, PLA, PAL, FPGA, CLB, or Switch Boards). | — | Read `05_Day3_IC_Tech_PLA_PAL_FPGA_CLB.pdf`. |
+| **Day 4** (`06`–`11`) | **Nothing missing** (fail-safe example: traffic light in `08` vs. elevator in p. 4). | **Relative vs. Absolute Deadline** diagram (p. 8, Q5b), Checkpoint & Rollback (p. 6), formal Delay/Deadline/Duration inequalities (p. 7), Firm/Soft utility graphs (p. 6). | Read `00_REF_ES_Software` pp. 2–9 instead of `06`–`11`. |
+| **Day 5** (`12`–`18`) | Table-driven worked numerical + timeline (`14`); Cyclic Example 2 where no $F$ works (`18`). | Cleaner definitions (Valid/Feasible/Proficient/Optimal/Jitter), **$\gcd(F, P_i)$ proof** (pp. 12–13), Cyclic Example 1 (p. 13). | Read `00_REF_ES_Software` pp. 9–13, then `14` & `18`. |
+| **Day 6** (`19`) | EDF worked numerical (`19` p. 1; last year's p. 19 has formula only). | RMA Pros/Cons (p. 16), clean **exact Q7 RMA+DMA problem** (pp. 17–18), general Lehoczky formula (p. 18). *(p. 21 Watchdog Timer is extra.)* | Read `00_REF_ES_Software` pp. 14–20 + `19` p. 1 (EDF). |
+| **Day 7** (`20`, `20b`–`20d`) | **100% missing** (no Sample & Hold, Flash ADC, SAR ADC, or DAC). | — | Read `20b`–`20d` + `20` (p. 3) + `00_REF_Compiled` p. 27. |
+
+
 
 
